@@ -47,6 +47,9 @@ Any input ends in the same case layout (`i2s.py new CASE --input ...`). Details:
 
 ## Workflow
 
+Run `i2s.py` with Python 3.10+. On Windows, use `py scripts/i2s.py` or `python scripts/i2s.py` instead of
+`python3 scripts/i2s.py`. If you use `-I`, run the Python from a virtual environment with the dependencies installed.
+
 Post a labelled visual at every checkpoint (`checks/sheet_*.png`, the views sheet, a turntable frame): images
 first, numbers second. Fix rounds add steps; nothing recorded is ever edited.
 

@@ -110,7 +110,8 @@ def acceptance(case, final):
     p = case.p("acceptance.json")
     if not os.path.exists(p) or not final:
         return []
-    A = json.load(open(p))
+    with open(p, encoding="utf-8") as f:
+        A = json.load(f)
     out = []
     groups = {"photo": final.get("front", {}), "train_mean": final.get("train_mean", {}),
               "holdout": final.get("holdout_mean", {})}
@@ -145,8 +146,8 @@ def build(case, log=print):
             rows[tag], _ = MP.evaluate(V, Fc, views)
     V, Fc = _mesh(fp)
     hofit = holdout_bestfit(case, V, Fc, views)
-    json.dump({"hull": rows.get("hull"), "final": rows.get("final"), "holdout_bestfit": hofit},
-              open(case.p("checks", "metrics_report.json"), "w"), indent=1)
+    with open(case.p("checks", "metrics_report.json"), "w", encoding="utf-8") as f:
+        json.dump({"hull": rows.get("hull"), "final": rows.get("final"), "holdout_bestfit": hofit}, f, indent=1)
     ch = chart(case)
     cfg = case.cfg
     logs = case.read_log()
@@ -233,7 +234,8 @@ def build(case, log=print):
             L.append(f"| {tag} | {m * 1000:.1f}/1000 | {p95 * 1000:.1f}/1000 |")
         L.append("")
     md = "\n".join(L)
-    open(case.p("out", "REPORT.md", mk=True), "w").write(md)
+    with open(case.p("out", "REPORT.md", mk=True), "w", encoding="utf-8") as f:
+        f.write(md)
     page(case, md)
     case.status("report")
     log(f"  report: {case.p('out', 'REPORT.md')}")
@@ -279,4 +281,5 @@ body{{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-u
 img,video{{max-width:100%;border-radius:6px;margin:8px 0}} table{{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto}}
 td{{border-bottom:1px solid var(--line);padding:4px 8px;white-space:nowrap}} tr:first-child td{{color:var(--ink2)}} p{{color:var(--ink2)}}
 </style></head><body>{vid}{''.join(out)}</body></html>"""
-    open(case.p("out", "index.html"), "w").write(doc)
+    with open(case.p("out", "index.html"), "w", encoding="utf-8") as f:
+        f.write(doc)
