@@ -34,6 +34,9 @@ gallery/                        README input images (inputs only, never outputs)
 
 ## Commands
 
+On Windows, use `py` or `python` in place of `python3`. If you use `-I`, install dependencies in a virtual
+environment and run its Python so packages such as SciPy are available.
+
 ```bash
 python3 tests/run_tests.py                                  # fast tests (~1 min)
 python3 tests/run_tests.py --slow                           # + the end-to-end synthetic pipeline

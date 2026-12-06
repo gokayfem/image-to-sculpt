@@ -96,10 +96,14 @@ Or install by hand:
 
 **ChatGPT, Gemini Gems and other chat tools:** see [`adapters/`](adapters/).
 
-Requirements: Python 3.10+ with `numpy`, `scipy`, `scikit-image` and `Pillow` (`pip install -r requirements.txt`
+Requirements: Python 3.10+ with `numpy`, `scipy`, `scikit-image` and `Pillow` (`python3 -m pip install -r requirements.txt`
 adds `fal-client` and `matplotlib`), Blender 5.2+ (`$BLENDER`, `blender` on PATH, or the macOS app) and `ffmpeg`
 for the replay and films, and a fal API key in `FAL_KEY` for masks, depth, normals and generated views.
 `python3 skills/image-to-sculpt/scripts/i2s.py doctor` checks all of it (the key is never printed).
+
+On Windows, use `py` or `python` in place of `python3` in the examples, including when installing dependencies.
+If you run Python with `-I`, install dependencies in a virtual environment and run its Python. Isolated mode
+skips user site-packages, including packages installed with `pip install --user`.
 
 ## Use
 
